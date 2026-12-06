@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保健 定期テスト50問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明るく励ます、保健室の先生のような声
+   IDEA: 保健室の「救急カード」— 問題カードを1枚ずつめくる
+   PICTURE: 大きな問題カードそのもの。分野ごとに教科書の章色の帯
+   COLOUR and TYPE: 白地、3章=コーラル、4章=ベリー、正解=緑/不正解=赤。Zen Maru Gothic
+   LAYOUT: 1カラム、最大720px。スタート→カード→結果 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#2a1d1a,#f4ebe8);--mut:light-dark(#7a6863,#b9a8a3);--line:light-dark(#efe3df,#3a2c28);--card:light-dark(#fff,#211815);--soft:light-dark(#fdf3f0,#2a1e1b);--c3:#e0674f;--c4:#b0385a;--ok:#1f9a5a;--ng:#d6383a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(90deg,var(--c3),var(--c4));color:#fff;padding:18px max(4vw,16px)}
+.top div{max-width:720px;margin:0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.2;font-weight:900}
+.top span{font-size:14px;opacity:.9}
+</style>
+<header class="top"><div><h1>保健 定期テスト対策 50問</h1><span>2年 保健編3章・4章（p.82〜97）</span></div></header>
+
+<main class="wrap">
+<style>
+.lead{margin:0 0 18px;color:var(--mut)}
+.cats{display:grid;gap:10px}
+.cat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:64px}
+.cat[aria-pressed=true]{border-color:var(--cc);background:var(--soft)}
+.cat .dot{flex:none;width:44px;height:44px;border-radius:12px;background:var(--cc);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.cat b{display:block;font-size:17px;line-height:1.3}
+.cat small{color:var(--mut);font-size:13px}
+.cat .n{margin-left:auto;font-weight:700;color:var(--mut);white-space:nowrap}
+.cat .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--cc)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tg{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.tg[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.go{display:block;width:100%;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:900;padding:16px;min-height:56px}
+.go:disabled{opacity:.4;cursor:default}
+.sub{margin-top:10px;background:none;border:2px solid var(--line);color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<section id="start">
+<p class="lead">出題する分野を選んでスタート。間違えた問題は記録され、あとで「苦手だけ」で復習できます。</p>
+<div class="cats" id="cats"></div>
+<div class="opts">
+<button class="tg" id="shuf" aria-pressed="true">問題をシャッフル</button>
+<button class="tg" id="weak" aria-pressed="false">苦手な問題だけ</button>
+</div>
+<button class="go" id="goBtn">スタート</button>
+<button class="go sub" id="reset">記録をリセット</button>
+<p class="note">問題は教科書の本文・資料・ポイントから作成。数値は教科書の資料（2022年など）にもとづきます。</p>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.prog .track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(80,30,20,.35);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.qhead{background:var(--cc);color:#fff;padding:10px 18px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.qbody{padding:20px clamp(16px,4vw,28px) 24px}
+.qt{font-size:clamp(18px,2.6vw,21px);font-weight:700;line-height:1.6;margin:0 0 18px}
+.ch{display:grid;gap:10px}
+.c{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;font-size:16px;line-height:1.5;transition:border-color .15s}
+.c:hover:not(:disabled){border-color:var(--cc)}
+.c .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:900;font-size:14px}
+.c.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.c.ok .k{background:var(--ok);color:#fff}
+.c.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 10%,var(--bg))}
+.c.ng .k{background:var(--ng);color:#fff}
+.c:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;background:var(--soft)}
+.fb h3{margin:0 0 4px;font-size:18px}
+.fb p{margin:0}
+.fb .pg{font-size:13px;color:var(--mut);margin-top:6px}
+.nx{margin-top:16px}
+</style>
+<section id="quiz" class="hide">
+<div class="prog"><span id="pnum"></span><div class="track"><i id="pbar"></i></div><span id="pscore"></span></div>
+<div class="qcard" id="qcard"></div>
+<button class="go sub" id="quit" style="margin-top:14px">やめてトップへ</button>
+</section>
+
+<style>
+.res{text-align:center;padding:10px 0 20px}
+.big{font-size:clamp(56px,12vw,84px);font-weight:900;line-height:1}
+.big small{font-size:.4em;color:var(--mut)}
+.msg{font-size:18px;font-weight:700;margin:8px 0 0}
+.wl{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.wl li{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--cc);border-radius:12px;padding:12px 14px}
+.wl b{display:block;font-size:15px}
+.wl span{color:var(--ok);font-weight:700}
+.btns{display:grid;gap:10px}
+</style>
+<section id="result" class="hide">
+<div class="res"><div class="big" id="rscore"></div><p class="msg" id="rmsg"></p></div>
+<h2 id="wh" style="font-size:19px;margin:10px 0 0">まちがえた問題</h2>
+<ul class="wl" id="wl"></ul>
+<div class="btns">
+<button class="go" id="retryW">まちがえた問題をもう一度</button>
+<button class="go sub" id="home">トップへ戻る</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const CATS=[
+ {id:'a',name:'応急手当の意義と方法',sub:'3章7・p.82〜83',col:'#e0674f'},
+ {id:'b',name:'心肺蘇生法',sub:'3章8・p.84〜85',col:'#c94f3d'},
+ {id:'c',name:'生活習慣病の起こり方・予防',sub:'4章1〜2・p.90〜93',col:'#b0385a'},
+ {id:'d',name:'がんの予防',sub:'4章3・p.94〜95',col:'#8e3160'},
+ {id:'e',name:'喫煙の害と健康',sub:'4章4・p.96〜97',col:'#6b3a6e'}
+];
+// [分野, 問題, 正解, [誤答x3], 解説, ページ]
+const Q=[
+['a','傷病（けがや病気）が発生したときに、近くにいる人ができる一時的な手当のことを何というか。','応急手当',['救命治療','初期診療','保健指導'],'近くにいる人ができる一時的な手当を「応急手当」という。','p.82'],
+['a','応急手当の目的として当てはまらないものはどれか。','医師のかわりに病気やけがを完全に治す',['傷病の悪化を防ぐ','傷病者の苦痛や不安を和らげる','治療の効果を高め、治療後の回復を早める'],'目的は①悪化を防ぐ ②苦痛や不安を和らげる ③治療の効果を高め回復を早める の3つ。応急手当はあくまで一時的な手当。','p.82'],
+['a','傷病者が発生した場合の初期対応の順番として正しいものはどれか。','状況を把握する → 周囲に協力を求め救急車を呼ぶ → 応急手当を行う',['応急手当を行う → 状況を把握する → 救急車を呼ぶ','救急車を呼ぶ → 応急手当を行う → 状況を把握する','周囲に協力を求める → 応急手当を行う → 状況を把握する'],'①反応の確認など状況を把握 → ②必要に応じて周囲に知らせ協力を求めたり救急車を呼んだりする → ③傷病の状態に応じた応急手当。','p.82 資料1'],
+['a','皮膚や粘膜が傷ついて出血しているとき、傷口を洗い清潔に保護すると何を防ぐことができるか。','細菌感染',['骨折','内出血','貧血'],'傷口を洗って清潔に保護すると、細菌感染を防ぐことができる。','p.83'],
+['a','患部を強く押さえて出血を止める方法を何というか。','直接圧迫止血法',['包帯法','胸骨圧迫','気道の確保'],'清潔なハンカチやガーゼを重ねて傷口に当て、その上から手で強く圧迫する。','p.83'],
+['a','直接圧迫止血法で出血が止まるしくみとして正しいものはどれか。','圧迫によって血管が圧縮され、出血量が減って血液が固まりやすくなる',['傷口が冷やされて血液がこおる','心臓の働きが弱まり、血液が流れなくなる','傷口が乾いて、すぐにふさがる'],'圧迫 → 血管が圧縮 → 出血量が減る → 血液が固まりやすくなる。','p.83'],
+['a','直接圧迫止血法を行うとき、できるだけビニール手袋やビニール袋を使うのはなぜか。','血液からの感染を防ぐため',['手がすべらないようにするため','傷口を温めるため','圧迫する力を弱めるため'],'血液に直接触れないようにして、血液からの感染を防ぐ。','p.83'],
+['a','包帯を使う主な目的に当てはまらないものはどれか。','患部を温めて血行をよくする',['細菌やごみなどから患部を守る','傷口を圧迫して止血する','患部、保護ガーゼ、固定具などを固定する'],'包帯の目的は①細菌やごみから患部を守る ②傷口を圧迫して止血 ③患部・ガーゼ・固定具を固定する。','p.83'],
+['a','包帯を巻くときの注意として正しいものはどれか。','きついと血液の流れを妨げ、ゆるいとほどけやすいので、適切な強さで巻く',['ほどけないように、できるだけきつく巻く','血液がよく流れるように、できるだけゆるく巻く','どんな傷でも同じ種類の包帯を使う'],'きつすぎ→血流を妨げる、ゆるすぎ→ほどける。巻き包帯・三角巾・ネット包帯など用途で使い分ける。','p.83'],
+['a','やけどをしたときの応急手当として正しいものはどれか。','すぐに清潔な流水で十分に冷やす',['温かいタオルで温める','水ぶくれをつぶして乾かす','すぐに包帯できつく巻く'],'冷やすことで、やけどが深く進行するのを防ぐことができる。','p.83 資料2'],
+['a','鼻血が出たときの応急手当として正しいものはどれか。','鼻をつまんで、じっとしている',['上を向いて首の後ろをたたく','走り回って血を出しきる','頭を低くして横になる'],'鼻血は鼻をつまんで、じっとしている。打撲・突き指・捻挫はすぐに冷やして動かさない。','p.83 資料2'],
+
+['b','心臓や肺の働きが停止すると、命が助かる可能性はその後約何分の間に急激に低くなるか。','約10分',['約1分','約30分','約1時間'],'酸素が体の各器官に届かなくなり、約10分の間に救命の可能性が急激に低くなる。','p.84 資料1'],
+['b','心臓が停止すると、何秒以内に意識が消失するか。','15秒以内',['3秒以内','60秒以内','5分以内'],'15秒以内に意識が消失し、その状態が3〜4分続くと後遺症が残る。','p.84 注1'],
+['b','心臓停止で意識が消失した状態が何分続くと、脳や心身に後遺症が残るとされているか。','3〜4分',['30秒','10〜15分','1時間'],'脳に酸素が届かなくなるため、命が助かっても後遺症が残る場合がある。','p.84 注1'],
+['b','119番通報で救急車が到着するまでの時間は、全国平均で約何分か（2022年）。','約10.3分',['約3分','約5分','約20分'],'救急車の到着を待つ間に救命の可能性は下がるので、居合わせた人がすぐに行動することが大切。','p.84'],
+['b','居合わせた人がAEDによる電気ショックを行った場合の1か月後生存率は何％か（2022年）。','50.3％',['6.6％','12.8％','90.5％'],'実施せず6.6％、心肺蘇生実施12.8％、電気ショック実施50.3％。1か月後社会復帰率は3.3％／8.8％／42.6％。','p.84 資料2'],
+['b','胸骨圧迫を行う目的として正しいものはどれか。','心臓を圧迫して人工的に血液を循環させ、脳や心臓の筋肉に酸素を送るため',['傷病者の肺に直接酸素を送り込むため','心臓に電気ショックを与えて心拍を再開させるため','喉の奥を広げて空気の通りをよくするため'],'肺に酸素を送るのは人工呼吸、心拍を再開させるのはAED、空気の通りをよくするのは気道の確保。','p.85'],
+['b','人工呼吸の前に気道を確保するのはなぜか。','喉の奥を広げて空気の通りをよくするため',['心臓を動かすため','血液を循環させるため','出血を止めるため'],'気道を確保してから呼気を吹き込み、胸が上がることを確認する。呼気にも酸素は含まれている。','p.85'],
+['b','AEDの日本語の名称として正しいものはどれか。','自動体外式除細動器',['自動体内式心拍器','自動人工呼吸器','体外式心臓圧迫器'],'AEDは正常に動いていない心臓に電気ショックを与え、心臓の働きを正常に戻すための医療機器。免許がなくても使える。','p.85'],
+['b','死戦期呼吸（しゃくり上げるような異常な呼吸）がみられたときの判断と行動として正しいものはどれか。','心停止の状態と判断し、直ちに胸骨圧迫を開始してAEDを使う',['呼吸をしているので、そのまま様子を見る','救急車が来るまで何もしない','水を飲ませて落ち着かせる'],'あえぎ呼吸ともいわれ、心停止直後にみられる。呼吸に少しでも異常を感じたら心停止と判断する。','p.85 注2'],
+['b','胸骨圧迫で、両手を重ねて指を組むのはなぜか。','手のひらの付け根だけに力が加わり、肋骨の骨折を防ぐことができるから',['圧迫する力を弱くするため','傷病者の体温を保つため','手が疲れないようにするため'],'両肘を伸ばしたまま垂直に体重をかけ、心臓に強い圧迫を続ける。','p.85'],
+['b','二人で胸骨圧迫を行う場合、どのくらいの間隔で交代するとよいか。','1〜2分ごと',['10秒ごと','10分ごと','救急車が来るまで交代しない'],'疲労による胸骨圧迫の質の低下を防ぐため、1〜2分ごとに交代する。','p.85'],
+['b','心肺蘇生を開始する前に119番通報をするのはなぜか。','救急車の到着には時間がかかるので、早く通報して専門的な処置につなげるため',['通報しないと心肺蘇生をしてはいけないから','通報すれば心肺蘇生をしなくてよくなるから','傷病者の家族に連絡してもらうため'],'救急車到着まで平均約10.3分かかる。早く通報し、その間に心肺蘇生・AEDを行うことで救命の可能性が高まる。','p.84〜85'],
+
+['c','心身に負担となる生活習慣を続けることによって引き起こされる病気を何というか。','生活習慣病',['感染症','依存症','遺伝病'],'原因となる生活習慣：運動不足、不適切な食生活、睡眠不足、過度なストレス、喫煙、過度な飲酒、口腔の汚れなど。','p.90'],
+['c','日本人の死亡原因で最も割合が高いものはどれか（2022年）。','がん',['心臓病','老衰','脳卒中'],'がん24.6％、心臓病14.8％、老衰11.4％、脳卒中6.9％、肺炎4.7％。','p.90 資料1'],
+['c','主にたばこの煙に含まれる有害物質を長期間吸い込むことで肺に炎症が起こり、酸素をうまく取り入れられなくなる病気はどれか。','COPD（慢性閉塞性肺疾患）',['肺炎','結核','QOL'],'COPDは生活習慣病の一つ。QOLは「生活の質」のこと。','p.90 注1'],
+['c','食べる・話すなど口腔に関わるQOL（生活の質）を著しく低下させる生活習慣病はどれか。','歯周病',['口内炎','糖尿病','脳卒中'],'歯磨きの不徹底などにより、歯肉の炎症や歯を支える骨の損傷、歯の脱落などを起こす。','p.90〜91'],
+['c','心臓の筋肉に酸素や養分を送る血管（冠状動脈）の内側が狭くなって起こる病気はどれか。','狭心症',['心筋梗塞','脳梗塞','脳出血'],'冠状動脈が狭くなる→狭心症、詰まる→心筋梗塞。脳の血管が破れる→脳出血、詰まる→脳梗塞。','p.91 資料2'],
+['c','糖尿病のうち、生活習慣が大きく関与するのはどれか。','2型糖尿病',['1型糖尿病','すべての型','どの型も生活習慣とは無関係'],'2型は生活習慣が大きく関与し、1型は生活習慣とは無関係。','p.91 注2'],
+['c','生活習慣に関係する国内の推定死亡者数（2007年）で、最も多い要因はどれか。','喫煙',['高血圧','運動不足','アルコール摂取'],'多い順に喫煙、高血圧、運動不足…。これらは生活習慣の改善などで避けられる要因。','p.92 資料1'],
+['c','ブレスローの7つの健康習慣に含まれないものはどれか。','1日10時間以上の睡眠をとる',['朝食を食べる','間食に気をつける','定期的に運動をする'],'睡眠は「1日7〜8時間」。ほかに適正体重を維持、喫煙をしない、飲酒は適量を守るかしない。','p.92 資料2'],
+['c','特定健康診査（特定健診・メタボ健診）の対象年齢はどれか。','40〜74歳',['20〜39歳','65歳以上','全年齢'],'2008年度から始まった生活習慣病予防のための健康診断。','p.93'],
+['c','メタボリックシンドロームの診断で、内臓脂肪の蓄積を示す腹囲の基準はどれか。','男性85cm以上、女性90cm以上',['男性90cm以上、女性85cm以上','男女とも80cm以上','男女とも100cm以上'],'腹囲が基準以上で、血圧・中性脂肪・空腹時血糖値のうち二つ以上が基準値を超えると診断される。','p.93'],
+['c','生活習慣病を防ぐために、定期的に健康診断を受けることが必要なのはなぜか。','多くは初期に自覚症状がないまま進行するので、早期発見・早期治療をするため',['健康診断を受けると生活習慣病にかからなくなるから','生活習慣病は子どもにしか起こらないから','症状が出てから受けても間に合わないから受けなくてよい'],'気づいたときには病気がかなり進行していることがあるため、早期発見・早期治療に努める。','p.93'],
+
+['d','がんとはどのような疾病か。','体の正常な細胞が異常な細胞に変化して勝手に増殖し、周囲の組織を壊してしまう疾病',['細菌が血液中で増えて高熱が出る疾病','血管が詰まって酸素が届かなくなる疾病','ウイルスが空気感染で広がる疾病'],'がんは全ての臓器に発生する可能性があり、肺がん・胃がんなど臓器の名前を付けてよぶ。','p.94'],
+['d','がんによる死亡のうち、男性で最も割合が高い部位はどれか（2022年）。','肺',['大腸','胃','肝臓'],'男性：肺24.1％、大腸12.6％、胃11.8％、すい臓8.8％…','p.94 資料2'],
+['d','がんによる死亡のうち、女性で最も割合が高い部位はどれか（2022年）。','大腸',['肺','乳房','胃'],'女性：大腸15.4％、肺14.1％、すい臓12.2％、乳房9.8％…','p.94 資料2'],
+['d','ピロリ菌が発生に関わるといわれるがんはどれか。','胃がん',['肝臓がん','子宮頸がん','肺がん'],'肝炎ウイルスB・C→肝臓がん、ヒトパピローマウイルス→子宮頸がん。','p.95 注2'],
+['d','日本人男性のがんの要因として最も割合が高いものはどれか。','喫煙',['感染','飲酒','塩分摂取'],'男性：喫煙23.6％、感染18.1％、飲酒8.3％。女性は感染14.7％が最も高い。','p.95 資料3'],
+['d','がんが発見されたときの進行度と5年相対生存率について正しいものはどれか。','I期は約92％、IV期は約21％で、早く発見するほど生存率が高い',['I期もIV期もほぼ同じ生存率である','I期よりIV期のほうが生存率が高い','進行度は生存率に関係しない'],'I期91.8％、II期82.4％、III期53.1％、IV期21.2％。がんは進行するほど治りにくい。','p.95 資料4'],
+['d','「がんを防ぐための新12か条」（2011年）の第1条はどれか。','たばこは吸わない',['バランスのとれた栄養をとる','お酒はほどほどに','定期的ながん検診を'],'旧12か条（1978年）の第1条は「バランスのとれた栄養をとる」。新しい12か条ではたばこが1・2条に。','p.95 資料5'],
+
+['e','たばこの煙に含まれる有害物質と、その中の発がん物質の数の組み合わせとして正しいものはどれか。','有害物質200種類以上、発がん物質60種類以上',['有害物質20種類以上、発がん物質6種類以上','有害物質2000種類以上、発がん物質600種類以上','有害物質60種類以上、発がん物質200種類以上'],'ニコチン、タール、一酸化炭素など。ヒ素、カドミウム、シアン化水素なども含まれる。','p.96'],
+['e','ニコチンの主な害として正しいものはどれか。','血管の収縮、血圧の上昇、心拍数の増加などを起こし、強い依存性がある',['肺に付着し、肺の働きを低下させる','血液中のヘモグロビンと結び付く','多くの発がん物質を含み、「やに」とよばれる'],'肺に付着・やに・発がん物質→タール。ヘモグロビンと結び付く→一酸化炭素。','p.96 資料2'],
+['e','「やに」ともよばれ、肺に付着して肺の働きを低下させ、多くの発がん物質を含む有害物質はどれか。','タール',['ニコチン','一酸化炭素','ヘモグロビン'],'タールに含まれる発がん物質などによって、喉頭がんや肺がんなどにかかりやすくなる。','p.96〜97'],
+['e','一酸化炭素の害として正しいものはどれか。','血液中のヘモグロビンと結び付き、血液の酸素運搬能力を低下させる',['強い依存性がある','肺に付着してやにになる','血管を広げて血圧を下げる'],'酸素が全身に届きにくくなり、運動能力の低下や息切れの原因になる。','p.96 資料2'],
+['e','たばこの先（点火部分）から出る煙と、それを周囲の人が吸い込むことの名前の組み合わせとして正しいものはどれか。','副流煙・受動喫煙',['主流煙・受動喫煙','副流煙・能動喫煙','主流煙・間接喫煙'],'喫煙者が吸い込む煙は主流煙。喫煙者は主流煙と副流煙の両方を吸っているので影響が大きい。','p.96'],
+['e','主流煙と比べたとき、副流煙に最も多く含まれる（4.7倍）有害物質はどれか。','一酸化炭素',['ニコチン','タール','酸素'],'主流煙と比べて、ニコチン2.8倍、タール3.4倍、一酸化炭素4.7倍。','p.96 資料3'],
+['e','喫煙して30秒後に手の皮膚温度が低くなるのはなぜか。','喫煙によって血管が収縮し、血液が流れにくくなったから',['たばこの煙で手が冷やされたから','心臓が止まりかけたから','汗をかいて体温が下がったから'],'酸素や栄養素の運搬量が低下し、皮膚の老化が進み、肌荒れの原因にもなる。','p.97 資料4'],
+['e','発育・発達期の喫煙について、正しくないものはどれか。','大人よりも有害物質の影響を受けにくい',['早い時期から始めるほど健康への影響が大きい','依存症に陥りやすい','20歳未満の喫煙は法律で禁止されている'],'発育・発達期の体は有害物質の影響を受けやすい。','p.97'],
+['e','喫煙開始年齢と死亡率比（男性）の資料で、14歳以下で喫煙を始めた人が心臓病で死亡する倍率は非喫煙者の約何倍か。','10.34倍',['1.04倍','1.91倍','4.25倍'],'心臓病：14歳以下10.34倍、15〜19歳1.91倍。がんは14歳以下4.25倍。開始が早いほど影響が大きい。','p.97 資料6']
+];
+const KEY='hoken-quiz-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+const cat=id=>CATS.find(c=>c.id===id);
+let sel=new Set(CATS.map(c=>c.id)),shuf=true,weak=false,list=[],i=0,score=0,wrong=[],answered=false;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function pool(){return Q.map((q,n)=>n).filter(n=>sel.has(Q[n][0])&&(!weak||store[n]===0))}
+function renderCats(){
+ $('cats').innerHTML=CATS.map(c=>{const ids=Q.map((q,n)=>n).filter(n=>Q[n][0]===c.id);const ok=ids.filter(n=>store[n]===1).length;
+ return `<button class="cat" data-id="${c.id}" aria-pressed="${sel.has(c.id)}" style="--cc:${c.col}"><span class="dot">${sel.has(c.id)?'✓':''}</span><span style="flex:1"><b>${c.name}</b><small>${c.sub}</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></span><span class="n">${ok}/${ids.length}</span></button>`}).join('');
+ const n=pool().length;$('goBtn').textContent=n?`スタート（${n}問）`:(weak?'苦手な問題はありません':'分野を選んでください');$('goBtn').disabled=!n;
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;const id=b.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);renderCats()});
+$('shuf').onclick=()=>{shuf=!shuf;$('shuf').setAttribute('aria-pressed',shuf)};
+$('weak').onclick=()=>{weak=!weak;$('weak').setAttribute('aria-pressed',weak);renderCats()};
+$('reset').onclick=()=>{if($('reset').dataset.c){store={};save();$('reset').textContent='記録をリセット';delete $('reset').dataset.c;renderCats()}else{$('reset').dataset.c=1;$('reset').textContent='もう一度押すとリセットします'}};
+function show(id){for(const s of['start','quiz','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+function begin(ids){list=shuf?shuffle(ids):ids.slice();i=0;score=0;wrong=[];show('quiz');renderQ()}
+$('goBtn').onclick=()=>begin(pool());
+function renderQ(){
+ answered=false;const n=list[i],q=Q[n],c=cat(q[0]);
+ const choices=shuffle([q[2],...q[3]]);
+ $('pnum').textContent=`${i+1} / ${list.length}`;$('pbar').style.width=(i/list.length*100)+'%';$('pscore').textContent=`正解 ${score}`;
+ const card=$('qcard');card.style.setProperty('--cc',c.col);
+ card.innerHTML=`<div class="qhead"><span>${c.name}</span><span>問${n+1}</span></div><div class="qbody"><p class="qt">${q[1]}</p><div class="ch">${choices.map((t,k)=>`<button class="c" data-t="${encodeURIComponent(t)}"><span class="k">${k+1}</span><span>${t}</span></button>`).join('')}</div><div id="fbox"></div></div>`;
+ card.style.animation='none';card.offsetHeight;card.style.animation='';
+}
+function answer(btn){
+ if(answered)return;answered=true;const n=list[i],q=Q[n];const t=decodeURIComponent(btn.dataset.t);const ok=t===q[2];
+ for(const b of $('qcard').querySelectorAll('.c')){b.disabled=true;if(decodeURIComponent(b.dataset.t)===q[2])b.classList.add('ok')}
+ if(!ok){btn.classList.add('ng');wrong.push(n)}else score++;
+ store[n]=ok?1:0;save();
+ $('fbox').innerHTML=`<div class="fb"><h3 style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?'正解！':'ざんねん… 正解は「'+q[2]+'」'}</h3><p>${q[4]}</p><div class="pg">教科書 ${q[5]}</div></div><button class="go nx" id="next">${i+1<list.length?'次の問題へ':'結果を見る'}</button>`;
+ $('pscore').textContent=`正解 ${score}`;$('next').onclick=next;$('next').focus({preventScroll:true});
+ $('fbox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('qcard').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)answer(b)});
+function next(){i++;if(i<list.length)renderQ();else finish()}
+document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))return;if(!answered&&/^[1-4]$/.test(e.key)){const b=$('qcard').querySelectorAll('.c')[+e.key-1];if(b)answer(b)}else if(answered&&e.key==='Enter'&&document.activeElement.id!=='next'){next()}});
+function finish(){
+ const pct=Math.round(score/list.length*100);
+ $('rscore').innerHTML=`${score}<small> / ${list.length}問</small>`;
+ $('rmsg').textContent=pct===100?'全問正解！テスト本番もこの調子で。':pct>=80?`正答率${pct}％。あと少しで完ぺき！`:pct>=50?`正答率${pct}％。まちがえた所を見直そう。`:`正答率${pct}％。解説を読んでもう一度挑戦しよう。`;
+ $('wh').classList.toggle('hide',!wrong.length);$('retryW').classList.toggle('hide',!wrong.length);
+ $('wl').innerHTML=wrong.map(n=>`<li style="--cc:${cat(Q[n][0]).col}"><b>${Q[n][1]}</b>正解：<span>${Q[n][2]}</span>（${Q[n][5]}）</li>`).join('');
+ show('result');
+}
+$('retryW').onclick=()=>begin(wrong);
+$('home').onclick=()=>{show('start');renderCats()};
+$('quit').onclick=()=>{show('start');renderCats()};
+renderCats();
+}
+</script>
+</body>
+</html>
