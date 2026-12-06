@@ -3,72 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>保健 定期テスト50問</title>
+<title>保健体育 定期テスト対策</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 明るく励ます、保健室の先生のような声
-   IDEA: 保健室の「救急カード」— 問題カードを1枚ずつめくる
-   PICTURE: 大きな問題カードそのもの。分野ごとに教科書の章色の帯
-   COLOUR and TYPE: 白地、3章=コーラル、4章=ベリー、正解=緑/不正解=赤。Zen Maru Gothic
-   LAYOUT: 1カラム、最大720px。スタート→カード→結果 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17110f);--ink:light-dark(#2a1d1a,#f4ebe8);--mut:light-dark(#7a6863,#b9a8a3);--line:light-dark(#efe3df,#3a2c28);--card:light-dark(#fff,#211815);--soft:light-dark(#fdf3f0,#2a1e1b);--c3:#e0674f;--c4:#b0385a;--ok:#1f9a5a;--ng:#d6383a}
+/* VOICE: 明るく励ます、保健体育の先生のような声
+   IDEA: 保健室・体育館の掲示カード — 問題カードを1枚ずつめくる
+   PICTURE: 大きな問題カードそのもの。保健=コーラル系、体育=ブルー系の帯
+   COLOUR and TYPE: 白地、教科ごとに色が切り替わる。Zen Maru Gothic
+   LAYOUT: 1カラム、最大720px。教科選択→分野→カード→結果 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141416);--ink:light-dark(#1f1d22,#f1eff3);--mut:light-dark(#6c6872,#aca8b2);--line:light-dark(#e9e6ec,#2e2c33);--card:light-dark(#fff,#1c1b20);--soft:light-dark(#f6f4f8,#232229);--c3:#e0674f;--c4:#b0385a;--ok:#1f9a5a;--ng:#d6383a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 48px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,36px) max(4vw,16px) 48px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{background:linear-gradient(90deg,var(--c3),var(--c4));color:#fff;padding:18px max(4vw,16px)}
+.top{background:linear-gradient(90deg,var(--c3),var(--c4));color:#fff;padding:18px max(4vw,16px);transition:background .3s}
 .top div{max-width:720px;margin:0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .top h1{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.2;font-weight:900}
-.top span{font-size:14px;opacity:.9}
+.top span{font-size:14px;opacity:.92}
 </style>
-<header class="top"><div><h1>保健 定期テスト対策 50問</h1><span>2年 保健編3章・4章（p.82〜97）</span></div></header>
+<header class="top"><div><h1>保健体育 定期テスト対策</h1><span id="hsub"></span></div></header>
 
 <main class="wrap">
 <style>
-.lead{margin:0 0 18px;color:var(--mut)}
+.subj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.sj{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 12px;min-height:76px;text-align:center}
+.sj b{display:block;font-size:24px;font-weight:900;line-height:1.2}
+.sj small{display:block;font-size:13px;color:var(--mut)}
+.sj[aria-selected=true]{background:var(--gc);border-color:var(--gc);color:#fff}
+.sj[aria-selected=true] small{color:#fff;opacity:.9}
+.lead{margin:0 0 14px;color:var(--mut)}
 .cats{display:grid;gap:10px}
-.cat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:64px}
+.cat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;min-height:64px}
 .cat[aria-pressed=true]{border-color:var(--cc);background:var(--soft)}
-.cat .dot{flex:none;width:44px;height:44px;border-radius:12px;background:var(--cc);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.cat .dot{flex:none;width:40px;height:40px;border-radius:12px;background:var(--cc);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;opacity:.35}
+.cat[aria-pressed=true] .dot{opacity:1}
 .cat b{display:block;font-size:17px;line-height:1.3}
 .cat small{color:var(--mut);font-size:13px}
-.cat .n{margin-left:auto;font-weight:700;color:var(--mut);white-space:nowrap}
+.cat .n{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap;text-align:right;line-height:1.4}
+.cat .n em{font-style:normal;color:var(--ng);font-weight:700}
 .cat .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
 .cat .bar i{display:block;height:100%;background:var(--cc)}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .tg{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
 .tg[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.go{display:block;width:100%;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:900;padding:16px;min-height:56px}
+.go{display:block;width:100%;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:900;padding:15px;min-height:56px}
 .go:disabled{opacity:.4;cursor:default}
-.sub{margin-top:10px;background:none;border:2px solid var(--line);color:var(--ink)}
+.redo{margin-top:10px;background:color-mix(in srgb,var(--ng) 10%,var(--bg));color:var(--ng);border:2px solid var(--ng)}
+.redo small{display:block;font-size:13px;font-weight:500}
+.sub{margin-top:10px;background:none;border:2px solid var(--line);color:var(--ink);font-size:16px;min-height:48px;padding:10px}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 </style>
 <section id="start">
-<p class="lead">出題する分野を選んでスタート。間違えた問題は記録され、あとで「苦手だけ」で復習できます。</p>
-<div class="cats" id="cats"></div>
-<div class="opts">
-<button class="tg" id="shuf" aria-pressed="true">問題をシャッフル</button>
-<button class="tg" id="weak" aria-pressed="false">苦手な問題だけ</button>
+<div class="subj" role="tablist" aria-label="教科">
+<button class="sj" role="tab" data-g="h" style="--gc:#c94f4a"><b>保健</b><small id="cnt-h"></small></button>
+<button class="sj" role="tab" data-g="t" style="--gc:#2a63b0"><b>体育</b><small id="cnt-t"></small></button>
 </div>
+<p class="lead">出題する分野をえらんでスタート。まちがえた問題は記録され、正解するまで何度でもやり直せます。</p>
+<div class="cats" id="cats"></div>
+<div class="opts"><button class="tg" id="shuf" aria-pressed="true">問題をシャッフル</button></div>
 <button class="go" id="goBtn">スタート</button>
-<button class="go sub" id="reset">記録をリセット</button>
-<p class="note">問題は教科書の本文・資料・ポイントから作成。数値は教科書の資料（2022年など）にもとづきます。</p>
+<button class="go redo" id="redo"></button>
+<button class="go sub" id="reset">この教科の記録をリセット</button>
+<p class="note" id="note"></p>
 </section>
 
 <style>
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:var(--mut)}
 .prog .track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .prog .track i{display:block;height:100%;background:var(--ink);transition:width .3s}
-.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(80,30,20,.35);animation:in .35s ease}
+.mode{display:inline-block;font-size:13px;font-weight:700;color:var(--ng);border:1.5px solid var(--ng);border-radius:999px;padding:1px 10px;margin-bottom:10px}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(40,30,60,.35);animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .qhead{background:var(--cc);color:#fff;padding:10px 18px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .qbody{padding:20px clamp(16px,4vw,28px) 24px}
@@ -89,9 +102,10 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .nx{margin-top:16px}
 </style>
 <section id="quiz" class="hide">
+<span class="mode hide" id="mode">やり直しモード</span>
 <div class="prog"><span id="pnum"></span><div class="track"><i id="pbar"></i></div><span id="pscore"></span></div>
 <div class="qcard" id="qcard"></div>
-<button class="go sub" id="quit" style="margin-top:14px">やめてトップへ</button>
+<button class="go sub" id="quit">やめてトップへ</button>
 </section>
 
 <style>
@@ -99,18 +113,19 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 .big{font-size:clamp(56px,12vw,84px);font-weight:900;line-height:1}
 .big small{font-size:.4em;color:var(--mut)}
 .msg{font-size:18px;font-weight:700;margin:8px 0 0}
-.wl{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.wl{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:10px}
 .wl li{background:var(--card);border:2px solid var(--line);border-left:6px solid var(--cc);border-radius:12px;padding:12px 14px}
 .wl b{display:block;font-size:15px}
 .wl span{color:var(--ok);font-weight:700}
 .btns{display:grid;gap:10px}
+.btns .redo{margin-top:0}
 </style>
 <section id="result" class="hide">
 <div class="res"><div class="big" id="rscore"></div><p class="msg" id="rmsg"></p></div>
 <h2 id="wh" style="font-size:19px;margin:10px 0 0">まちがえた問題</h2>
 <ul class="wl" id="wl"></ul>
 <div class="btns">
-<button class="go" id="retryW">まちがえた問題をもう一度</button>
+<button class="go redo" id="retryW">まちがえた問題をやり直す</button>
 <button class="go sub" id="home">トップへ戻る</button>
 </div>
 </section>
@@ -118,15 +133,20 @@ button:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
 
 <script>
 {
-const CATS=[
+const HC=[
  {id:'a',name:'応急手当の意義と方法',sub:'3章7・p.82〜83',col:'#e0674f'},
  {id:'b',name:'心肺蘇生法',sub:'3章8・p.84〜85',col:'#c94f3d'},
  {id:'c',name:'生活習慣病の起こり方・予防',sub:'4章1〜2・p.90〜93',col:'#b0385a'},
  {id:'d',name:'がんの予防',sub:'4章3・p.94〜95',col:'#8e3160'},
  {id:'e',name:'喫煙の害と健康',sub:'4章4・p.96〜97',col:'#6b3a6e'}
 ];
-// [分野, 問題, 正解, [誤答x3], 解説, ページ]
-const Q=[
+const TC=[
+ {id:'s',name:'水泳',sub:'4泳法・ルール・安全',col:'#1b84c4'},
+ {id:'j',name:'柔道',sub:'礼法・受け身・技',col:'#3b3f8f'},
+ {id:'n',name:'バドミントン',sub:'ルール・ショット',col:'#0f8f86'},
+ {id:'m',name:'マット運動',sub:'技の系統・技のポイント',col:'#d9702a'}
+];
+const HQ=[
 ['a','傷病（けがや病気）が発生したときに、近くにいる人ができる一時的な手当のことを何というか。','応急手当',['救命治療','初期診療','保健指導'],'近くにいる人ができる一時的な手当を「応急手当」という。','p.82'],
 ['a','応急手当の目的として当てはまらないものはどれか。','医師のかわりに病気やけがを完全に治す',['傷病の悪化を防ぐ','傷病者の苦痛や不安を和らげる','治療の効果を高め、治療後の回復を早める'],'目的は①悪化を防ぐ ②苦痛や不安を和らげる ③治療の効果を高め回復を早める の3つ。応急手当はあくまで一時的な手当。','p.82'],
 ['a','傷病者が発生した場合の初期対応の順番として正しいものはどれか。','状況を把握する → 周囲に協力を求め救急車を呼ぶ → 応急手当を行う',['応急手当を行う → 状況を把握する → 救急車を呼ぶ','救急車を呼ぶ → 応急手当を行う → 状況を把握する','周囲に協力を求める → 応急手当を行う → 状況を把握する'],'①反応の確認など状況を把握 → ②必要に応じて周囲に知らせ協力を求めたり救急車を呼んだりする → ③傷病の状態に応じた応急手当。','p.82 資料1'],
@@ -182,40 +202,105 @@ const Q=[
 ['e','発育・発達期の喫煙について、正しくないものはどれか。','大人よりも有害物質の影響を受けにくい',['早い時期から始めるほど健康への影響が大きい','依存症に陥りやすい','20歳未満の喫煙は法律で禁止されている'],'発育・発達期の体は有害物質の影響を受けやすい。','p.97'],
 ['e','喫煙開始年齢と死亡率比（男性）の資料で、14歳以下で喫煙を始めた人が心臓病で死亡する倍率は非喫煙者の約何倍か。','10.34倍',['1.04倍','1.91倍','4.25倍'],'心臓病：14歳以下10.34倍、15〜19歳1.91倍。がんは14歳以下4.25倍。開始が早いほど影響が大きい。','p.97 資料6']
 ];
-const KEY='hoken-quiz-v1';
-let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const TQ=[
+['s','個人メドレーで泳ぐ順番として正しいものはどれか。','バタフライ → 背泳ぎ → 平泳ぎ → 自由形',['背泳ぎ → 平泳ぎ → バタフライ → 自由形','自由形 → バタフライ → 背泳ぎ → 平泳ぎ','平泳ぎ → 背泳ぎ → バタフライ → 自由形'],'個人メドレーは「バ・背・平・自」。メドレーリレーは「背・平・バ・自」で順番が違うので注意。','ルール'],
+['s','メドレーリレーで泳ぐ順番として正しいものはどれか。','背泳ぎ → 平泳ぎ → バタフライ → 自由形',['バタフライ → 背泳ぎ → 平泳ぎ → 自由形','自由形 → 平泳ぎ → 背泳ぎ → バタフライ','平泳ぎ → バタフライ → 背泳ぎ → 自由形'],'背泳ぎは水中からスタートするので、リレーでは第1泳者になる。','ルール'],
+['s','背泳ぎのスタートの方法として正しいものはどれか。','水中で壁（スターティンググリップ）をにぎった姿勢からスタートする',['スタート台から飛び込んでスタートする','プールサイドに座った姿勢からスタートする','壁から離れた位置で浮いた姿勢からスタートする'],'背泳ぎだけは水中スタート。ほかの泳法は飛び込みスタート（授業では水中スタートの場合もある）。','ルール'],
+['s','平泳ぎとバタフライのターンやゴールでのタッチのしかたとして正しいものはどれか。','両手で同時に壁にタッチする',['片手で壁にタッチする','足で壁にタッチする','頭で壁にタッチする'],'平泳ぎ・バタフライは両手同時タッチ。クロール（自由形）や背泳ぎは体の一部がふれればよい。','ルール'],
+['s','平泳ぎのキックの説明として正しいものはどれか。','足首を曲げ、足の裏で水を後ろへ押し出す（かえる足）',['足の甲で水を上下に打つ（ばた足）','両足をそろえて体をうねらせて打つ（ドルフィンキック）','足を伸ばしたまま動かさない'],'平泳ぎは足の裏で水をとらえる。ばた足はクロール・背泳ぎ、ドルフィンキックはバタフライ。','技能'],
+['s','バタフライでは、1回の腕のかきに対して何回キックをするのが基本か。','2回',['1回','4回','6回'],'両足をそろえたドルフィンキックを、腕のかき1回につき2回打つ。','技能'],
+['s','クロールの呼吸（息つぎ）のしかたとして正しいものはどれか。','腕のかきに合わせて、顔を横に向けて息を吸う',['顔を真上に上げて息を吸う','泳ぎを止めて立ってから息を吸う','顔を水につけたまま口から吸う'],'体のローリング（左右の傾き）を使って顔を横に向ける。水中では鼻や口から息をはいておく。','技能'],
+['s','壁をけったあと、両腕を頭の上で伸ばして体を一直線にした、水の抵抗の少ない姿勢を何というか。','ストリームライン',['ローリング','スカーリング','ドルフィン'],'スタートやターンの後のけのびで、ストリームラインをとるとよく進む。','技能'],
+['s','水泳の授業で、二人一組になってお互いの安全を確かめ合う方法を何というか。','バディシステム',['ローテーション','ペアストローク','セーフティライン'],'合図で手をつないで上げ、人数と安全を確認する。','安全'],
+['s','水泳を安全に行うための行動として適切でないものはどれか。','食事をした直後にすぐ泳ぐ',['泳ぐ前に準備運動をする','体調が悪いときは無理に泳がない','監視者や先生の指示に従う'],'食後すぐや空腹時、睡眠不足のときなどは避ける。プールサイドは走らない。','安全'],
+
+['j','柔道で大切にされている考え方を表す言葉はどれか。','礼に始まり礼に終わる',['勝てば何をしてもよい','力の強い者が正しい','技は見て覚える'],'相手を尊重する態度を礼で表す。礼には立って行う立礼と、座って行う座礼がある。','礼法'],
+['j','柔道の練習で、技をかける人と、技を受ける人をそれぞれ何というか。','取（とり）・受（うけ）',['攻（せめ）・守（まもり）','投（なげ）・受（うけ）','主（しゅ）・従（じゅう）'],'技をかける側が「取」、技を受ける側が「受」。','基本'],
+['j','後ろ受け身で、頭を打たないために大切なことはどれか。','あごを引いて、帯の結び目を見る',['あごを上げて、天井を見る','手を後ろについて体を支える','背中をそらせる'],'あごを引いて頭を守る。手を後ろにつくと手首やひじをけがしやすい。','受け身'],
+['j','受け身で、腕全体で畳を強くたたくのはなぜか。','体が受ける衝撃をやわらげるため',['大きな音で審判に知らせるため','相手をおどろかせるため','すぐに立ち上がる勢いをつけるため'],'受け身には後ろ受け身・横受け身・前回り受け身がある。投げ技を学ぶ前に、まず受け身を身につける。','受け身'],
+['j','投げ技で、相手の姿勢を不安定にすることを何というか。','崩し',['作り','掛け','受け身'],'技は「崩し → 作り（技をかけやすい体勢になる）→ 掛け（技をかける）」の流れで行う。','技能'],
+['j','柔道の進退動作で、足の裏を畳から離さず、すべらせるように移動する足の運びを何というか。','すり足',['大またあるき','とび足','かけ足'],'すり足で、歩み足（左右交互に出す）や継ぎ足（片足を他方の足に引きつける）を行う。','基本'],
+['j','右組みの組み方として正しいものはどれか。','右手で相手の左えりを、左手で相手の右そでを持つ',['右手で相手の右そでを、左手で相手の左えりを持つ','両手で相手の帯を持つ','両手で相手の両えりを持つ'],'基本の組み方（右組み）は、右手でえり、左手でそで。','基本'],
+['j','次のうち、固め技（抑え技）はどれか。','けさ固め',['大外刈り','体落とし','ひざ車'],'抑え技にはけさ固め・横四方固め・上四方固めなどがある。大外刈り・体落とし・ひざ車は投げ技。','技'],
+['j','相手のひざに足の裏を当てて支え、回すように投げる足技はどれか。','ひざ車',['支え釣り込み足','大腰','けさ固め'],'支え釣り込み足は相手の足首に足の裏を当てる。大腰は腰技、けさ固めは固め技。','技'],
+['j','現在の試合のルールで、抑え込みが「一本」になるのは何秒間抑え込んだときか。','20秒',['10秒','30秒','60秒'],'10秒で「技あり」、20秒で「一本」（現在の国際ルール）。以前は25秒で一本だったので、教科書や授業の説明で確認しておこう。','ルール'],
+
+['n','バドミントンの試合で、1ゲームは何点先取で勝ちになるか。','21点',['11点','15点','25点'],'ラリーポイント制で21点先取。3ゲームのうち2ゲームを先に取った方が勝ち。','ルール'],
+['n','20対20（デュース）になった場合のルールとして正しいものはどれか。','2点差がつくまで続ける。29対29になったら30点目を取った方が勝ち',['次の1点を取った方が勝ち','25点を先に取った方が勝ち','そのゲームは引き分けになる'],'最長でも30点で決着がつく。','ルール'],
+['n','ラリーポイント制の説明として正しいものはどれか。','サービス権に関係なく、ラリーに勝った側に得点が入る',['サービス権を持っている側だけが得点できる','スマッシュで決めたときだけ得点が入る','相手がミスしたときは得点にならない'],'ラリーに勝った側が得点し、次のサービス権も得る。','ルール'],
+['n','シングルスで、サーバーの得点が偶数（0点を含む）のとき、どちらのサービスコートからサービスをするか。','右のサービスコート',['左のサービスコート','どちらでもよい','前回と同じコート'],'偶数なら右、奇数なら左。サービスは対角線上の相手のサービスコートに打つ。','ルール'],
+['n','シングルスとダブルスのサービスコートの違いとして正しいものはどれか。','シングルスは細長く、ダブルスは短く幅が広い',['シングルスは短く幅が広く、ダブルスは細長い','どちらも同じ広さ','ダブルスのほうが細長く奥まで広い'],'シングルスは幅が狭く奥のバックバウンダリーラインまで。ダブルスは幅が広く、奥はダブルスのロングサービスラインまで。','ルール'],
+['n','シャトルがコートのライン上に落ちた場合の判定はどれか。','イン（コートの中）',['アウト（コートの外）','やり直し','打った側の得点'],'ラインもコートの一部なので、ライン上はイン。','ルール'],
+['n','ラリー中に反則（フォルト）になるものはどれか。','ラケットや体がネットにふれる',['シャトルがネットにふれてから相手コートに入る','シャトルがライン上に落ちる','コートの外に出て打ち返す'],'ネットへの接触、体にシャトルが当たる、2回続けて打つなどはフォルト。','ルール'],
+['n','高く遠くに打ち上げて、相手コートの奥まで飛ばすショットを何というか。','クリアー',['ドロップ','スマッシュ','ヘアピン'],'クリアーで相手を奥に下げ、体勢を立て直す時間をつくる。','技能'],
+['n','ネットの近くにふわりと落とすように打つショットを何というか。','ドロップ',['クリアー','ドライブ','スマッシュ'],'奥から打つドロップと、ネット際で返すヘアピンの違いも覚えよう。スマッシュは高い打点から鋭く打ち下ろすショット。','技能'],
+['n','ラケットの基本的な握り方として正しいものはどれか。','ラケットの面を床と垂直にし、握手をするように握る（イースタングリップ）',['ラケットの面を床と平行にし、上からつかむように握る','両手でしっかり握る','人さし指をラケットの面にかけて握る'],'イースタングリップはフォアハンドでもバックハンドでも打ちやすい。上からつかむ握り方はウエスタングリップ。','技能'],
+
+['m','前転をするとき、最初にマットにつく頭の部分はどこか。','後頭部',['頭のてっぺん','額','首'],'あごを引いて背中を丸め、後頭部 → 背中 → 腰の順にマットにつけて回る。','技能'],
+['m','前転や後転のように、背中をマットに接して回る技のグループを何というか。','接転技群',['ほん転技群','平均立ち技群','跳躍技群'],'マット運動の技は、回転系（接転技群・ほん転技群）と巧技系（平均立ち技群）に分けられる。','技の系統'],
+['m','側方倒立回転（側転）や首はねおきが属する技のグループはどれか。','ほん転技群',['接転技群','平均立ち技群','柔軟技群'],'ほん転技群は、手や足で支えながら体を回転させる技。','技の系統'],
+['m','倒立や片足平均立ち（Y字バランスなど）は、どの系統の技か。','巧技系（平均立ち技群）',['回転系（接転技群）','回転系（ほん転技群）','跳び箱運動'],'巧技系は、バランスをとって静止する技。','技の系統'],
+['m','側方倒立回転で、マットにつく順番として正しいものはどれか。','手 → 手 → 足 → 足',['手 → 足 → 手 → 足','足 → 手 → 手 → 足','両手 → 両足（同時）'],'一直線上に手と足をつき、腰を高く上げて大きく回る。','技能'],
+['m','側方倒立回転の途中で体をひねり、両足をそろえて着地する技を何というか。','ロンダート',['倒立前転','跳び前転','開脚後転'],'着地のときに進行方向に背を向けるように、両足をそろえて下りる。','技能'],
+['m','開脚前転のポイントとして正しいものはどれか。','ひざを伸ばして大きく開脚し、両手を股の近くについて押して起き上がる',['ひざを曲げて足を閉じたまま回る','両手を体から遠くについて起き上がる','頭のてっぺんをマットについて回る'],'回転の勢いを使い、足が開くタイミングで手で強くマットを押す。','技能'],
+['m','頭倒立（三点倒立）を安定させるための、両手と頭の位置として正しいものはどれか。','両手と頭で三角形をつくるようにつく',['両手と頭を一直線に並べる','両手を頭のすぐ横にそろえる','頭だけで支える'],'三角形の3点で支えると安定する。','技能'],
+['m','倒立をするときの目線として正しいものはどれか。','両手の間（少し前）のマットを見る',['自分のおなかを見る','足先を見る','天井を見る'],'目線を両手の間に置き、腕と肩でしっかり体を支える。','技能'],
+['m','マット運動の演技を組み立てるときの考え方として正しいものはどれか。','「はじめ・なか・おわり」を考え、技を組み合わせて滑らかにつなぐ',['できる技を1つだけくり返す','難しい技をできるだけ多く並べればよい','技と技の間は一度立ち止まって休む'],'自分に合った技を選び、組み合わせや流れを工夫して演技を構成する。','演技']
+];
+const SUB={
+ h:{name:'保健',sub:'2年 保健編3章・4章（p.82〜97）',c3:'#e0674f',c4:'#b0385a',cats:HC,tag:t=>'教科書 '+t,note:'問題は教科書の本文・資料・ポイントから作成。数値は教科書の資料（2022年など）にもとづきます。'},
+ t:{name:'体育',sub:'水泳・柔道・バドミントン・マット運動',c3:'#1b84c4',c4:'#3b3f8f',cats:TC,tag:t=>'分類：'+t,note:'中学体育の教科書で共通して扱われるルール・技のポイント・安全から作成。学校の教科書や授業プリントと表現が違うところは、そちらを優先してください。'}
+};
+const ALL=[...HQ.map((q,i)=>({g:'h',no:i+1,key:'h'+(i+1),q})),...TQ.map((q,i)=>({g:'t',no:i+1,key:'t'+(i+1),q}))];
+const CAT={};for(const g in SUB)for(const c of SUB[g].cats)CAT[c.id]=c;
+const KEY='hokentaiiku-quiz-v1';
+let store={},g='h';
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}');g=localStorage.getItem(KEY+'-g')||'h'}catch(e){}
+if(!SUB[g])g='h';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem(KEY+'-g',g)}catch(e){}};
 const $=id=>document.getElementById(id);
-const cat=id=>CATS.find(c=>c.id===id);
-let sel=new Set(CATS.map(c=>c.id)),shuf=true,weak=false,list=[],i=0,score=0,wrong=[],answered=false;
+const sel={h:new Set(HC.map(c=>c.id)),t:new Set(TC.map(c=>c.id))};
+let shuf=true,list=[],i=0,score=0,wrong=[],answered=false,redoMode=false;
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-function pool(){return Q.map((q,n)=>n).filter(n=>sel.has(Q[n][0])&&(!weak||store[n]===0))}
-function renderCats(){
- $('cats').innerHTML=CATS.map(c=>{const ids=Q.map((q,n)=>n).filter(n=>Q[n][0]===c.id);const ok=ids.filter(n=>store[n]===1).length;
- return `<button class="cat" data-id="${c.id}" aria-pressed="${sel.has(c.id)}" style="--cc:${c.col}"><span class="dot">${sel.has(c.id)?'✓':''}</span><span style="flex:1"><b>${c.name}</b><small>${c.sub}</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></span><span class="n">${ok}/${ids.length}</span></button>`}).join('');
- const n=pool().length;$('goBtn').textContent=n?`スタート（${n}問）`:(weak?'苦手な問題はありません':'分野を選んでください');$('goBtn').disabled=!n;
+const idxOf=f=>ALL.map((x,n)=>n).filter(n=>f(ALL[n]));
+const pool=()=>idxOf(x=>x.g===g&&sel[g].has(x.q[0]));
+const wrongPool=()=>idxOf(x=>x.g===g&&store[x.key]===0);
+function renderStart(){
+ const s=SUB[g],r=document.documentElement.style;r.setProperty('--c3',s.c3);r.setProperty('--c4',s.c4);
+ $('hsub').textContent=s.name+'｜'+s.sub;$('note').textContent=s.note;
+ for(const b of document.querySelectorAll('.sj'))b.setAttribute('aria-selected',b.dataset.g===g);
+ for(const k in SUB){const ids=idxOf(x=>x.g===k);$('cnt-'+k).textContent=`${ids.length}問・正解済み ${ids.filter(n=>store[ALL[n].key]===1).length}`}
+ $('cats').innerHTML=s.cats.map(c=>{const ids=idxOf(x=>x.g===g&&x.q[0]===c.id);const ok=ids.filter(n=>store[ALL[n].key]===1).length;const ng=ids.filter(n=>store[ALL[n].key]===0).length;const on=sel[g].has(c.id);
+ return `<button class="cat" data-id="${c.id}" aria-pressed="${on}" style="--cc:${c.col}"><span class="dot">${on?'✓':''}</span><span style="flex:1"><b>${c.name}</b><small>${c.sub}</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></span><span class="n">正解 ${ok}/${ids.length}${ng?`<br><em>まちがい ${ng}</em>`:''}</span></button>`}).join('');
+ const n=pool().length;$('goBtn').textContent=n?`${s.name}をスタート（${n}問）`:'分野をえらんでください';$('goBtn').disabled=!n;
+ const w=wrongPool().length;$('redo').disabled=!w;
+ $('redo').innerHTML=w?`まちがえた問題をやり直す（${w}問）<small>正解すると一覧から消えます</small>`:`まちがえた問題はありません<small>まちがえた問題はここからやり直せます</small>`;
 }
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;const id=b.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);renderCats()});
+document.querySelector('.subj').addEventListener('click',e=>{const b=e.target.closest('.sj');if(!b)return;g=b.dataset.g;save();resetConfirm(false);renderStart()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;const id=b.dataset.id;sel[g].has(id)?sel[g].delete(id):sel[g].add(id);renderStart()});
 $('shuf').onclick=()=>{shuf=!shuf;$('shuf').setAttribute('aria-pressed',shuf)};
-$('weak').onclick=()=>{weak=!weak;$('weak').setAttribute('aria-pressed',weak);renderCats()};
-$('reset').onclick=()=>{if($('reset').dataset.c){store={};save();$('reset').textContent='記録をリセット';delete $('reset').dataset.c;renderCats()}else{$('reset').dataset.c=1;$('reset').textContent='もう一度押すとリセットします'}};
+function resetConfirm(on){const b=$('reset');if(on){b.dataset.c=1;b.textContent=`もう一度押すと${SUB[g].name}の記録を消します`}else{delete b.dataset.c;b.textContent='この教科の記録をリセット'}}
+$('reset').onclick=()=>{if($('reset').dataset.c){for(const x of ALL)if(x.g===g)delete store[x.key];save();resetConfirm(false);renderStart()}else resetConfirm(true)};
 function show(id){for(const s of['start','quiz','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
-function begin(ids){list=shuf?shuffle(ids):ids.slice();i=0;score=0;wrong=[];show('quiz');renderQ()}
-$('goBtn').onclick=()=>begin(pool());
+function begin(ids,redo){if(!ids.length)return;redoMode=!!redo;list=shuf?shuffle(ids):ids.slice();i=0;score=0;wrong=[];$('mode').classList.toggle('hide',!redoMode);show('quiz');renderQ()}
+$('goBtn').onclick=()=>begin(pool(),false);
+$('redo').onclick=()=>begin(wrongPool(),true);
 function renderQ(){
- answered=false;const n=list[i],q=Q[n],c=cat(q[0]);
+ answered=false;const x=ALL[list[i]],q=x.q,c=CAT[q[0]];
  const choices=shuffle([q[2],...q[3]]);
  $('pnum').textContent=`${i+1} / ${list.length}`;$('pbar').style.width=(i/list.length*100)+'%';$('pscore').textContent=`正解 ${score}`;
  const card=$('qcard');card.style.setProperty('--cc',c.col);
- card.innerHTML=`<div class="qhead"><span>${c.name}</span><span>問${n+1}</span></div><div class="qbody"><p class="qt">${q[1]}</p><div class="ch">${choices.map((t,k)=>`<button class="c" data-t="${encodeURIComponent(t)}"><span class="k">${k+1}</span><span>${t}</span></button>`).join('')}</div><div id="fbox"></div></div>`;
+ card.innerHTML=`<div class="qhead"><span>${SUB[x.g].name}｜${c.name}</span><span>問${x.no}</span></div><div class="qbody"><p class="qt">${q[1]}</p><div class="ch">${choices.map((t,k)=>`<button class="c" data-k="${k}"><span class="k">${k+1}</span><span>${t}</span></button>`).join('')}</div><div id="fbox"></div></div>`;
+ card.dataset.ans=choices.indexOf(q[2]);
  card.style.animation='none';card.offsetHeight;card.style.animation='';
 }
 function answer(btn){
- if(answered)return;answered=true;const n=list[i],q=Q[n];const t=decodeURIComponent(btn.dataset.t);const ok=t===q[2];
- for(const b of $('qcard').querySelectorAll('.c')){b.disabled=true;if(decodeURIComponent(b.dataset.t)===q[2])b.classList.add('ok')}
- if(!ok){btn.classList.add('ng');wrong.push(n)}else score++;
- store[n]=ok?1:0;save();
- $('fbox').innerHTML=`<div class="fb"><h3 style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?'正解！':'ざんねん… 正解は「'+q[2]+'」'}</h3><p>${q[4]}</p><div class="pg">教科書 ${q[5]}</div></div><button class="go nx" id="next">${i+1<list.length?'次の問題へ':'結果を見る'}</button>`;
+ if(answered)return;answered=true;const x=ALL[list[i]],q=x.q,card=$('qcard');const ok=btn.dataset.k===card.dataset.ans;
+ for(const b of card.querySelectorAll('.c')){b.disabled=true;if(b.dataset.k===card.dataset.ans)b.classList.add('ok')}
+ if(!ok){btn.classList.add('ng');wrong.push(list[i])}else score++;
+ store[x.key]=ok?1:0;save();
+ const extra=ok&&redoMode?'<p style="margin-top:6px;font-weight:700;color:var(--ok)">まちがいリストから消えました。</p>':'';
+ $('fbox').innerHTML=`<div class="fb"><h3 style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?'正解！':'ざんねん… 正解は「'+q[2]+'」'}</h3><p>${q[4]}</p>${extra}<div class="pg">${SUB[x.g].tag(q[5])}</div></div><button class="go nx" id="next">${i+1<list.length?'次の問題へ':'結果を見る'}</button>`;
  $('pscore').textContent=`正解 ${score}`;$('next').onclick=next;$('next').focus({preventScroll:true});
  $('fbox').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -225,15 +310,16 @@ document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))
 function finish(){
  const pct=Math.round(score/list.length*100);
  $('rscore').innerHTML=`${score}<small> / ${list.length}問</small>`;
- $('rmsg').textContent=pct===100?'全問正解！テスト本番もこの調子で。':pct>=80?`正答率${pct}％。あと少しで完ぺき！`:pct>=50?`正答率${pct}％。まちがえた所を見直そう。`:`正答率${pct}％。解説を読んでもう一度挑戦しよう。`;
+ $('rmsg').textContent=pct===100?(redoMode?'まちがえた問題を全部クリア！':'全問正解！テスト本番もこの調子で。'):pct>=80?`正答率${pct}％。あと少しで完ぺき！`:pct>=50?`正答率${pct}％。まちがえた問題をやり直そう。`:`正答率${pct}％。解説を読んで、まちがえた問題をやり直そう。`;
  $('wh').classList.toggle('hide',!wrong.length);$('retryW').classList.toggle('hide',!wrong.length);
- $('wl').innerHTML=wrong.map(n=>`<li style="--cc:${cat(Q[n][0]).col}"><b>${Q[n][1]}</b>正解：<span>${Q[n][2]}</span>（${Q[n][5]}）</li>`).join('');
+ $('retryW').textContent=`まちがえた${wrong.length}問をやり直す`;
+ $('wl').innerHTML=wrong.map(n=>{const q=ALL[n].q;return `<li style="--cc:${CAT[q[0]].col}"><b>${q[1]}</b>正解：<span>${q[2]}</span>（${SUB[ALL[n].g].tag(q[5])}）</li>`}).join('');
  show('result');
 }
-$('retryW').onclick=()=>begin(wrong);
-$('home').onclick=()=>{show('start');renderCats()};
-$('quit').onclick=()=>{show('start');renderCats()};
-renderCats();
+$('retryW').onclick=()=>begin(wrong,true);
+$('home').onclick=()=>{show('start');renderStart()};
+$('quit').onclick=()=>{show('start');renderStart()};
+renderStart();
 }
 </script>
 </body>
